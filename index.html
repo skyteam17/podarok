@@ -116,7 +116,7 @@ figure img{display:block;width:100%;height:auto;object-fit:cover;border:6px soli
     <figure><img src="img/georgiy.jpg" width="1000" height="1000" alt="Георгий Макеев у Патриарших прудов"></figure>
     <div class="text">
       <h2>Сначала экскурсия</h2>
-      <p>Групповая прогулка по Москве с Георгием Макеевым. Откройте его расписание, выберите любую и идите вдвоём. Билеты с нас.</p>
+      <p>Групповая прогулка по Москве с Георгием Макеевым. Откройте его расписание и выберите любую. Можно пойти вдвоём, а можно позвать нас с Машей, и пойдём вчетвером. Билеты с нас.</p>
       <div class="links">
         <a href="https://t.me/MakeevGuide" target="_blank" rel="noopener">Телеграм Георгия</a>
         <a href="https://www.instagram.com/gvmakey" target="_blank" rel="noopener">Инстаграм</a>
@@ -260,8 +260,21 @@ const theme=c=>$('meta[name=theme-color]').content=c;
 const store={get(){try{return localStorage.opened}catch(e){}},set(){try{localStorage.opened='1'}catch(e){}}};
 
 /* Звук: всё синтезируется, файлов нет */
-let ac,master;
-function audio(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(!master){master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch(e){}}
+let ac,master,keep;
+/* Чтобы звук шёл и в беззвучном режиме айфона: новые iOS понимают audioSession, старым нужен играющий беззвучный <audio> */
+function loud(){
+  if(navigator.audioSession){try{navigator.audioSession.type='playback'}catch(e){}return}
+  if(!/iPhone|iPad/.test(navigator.userAgent))return;
+  if(!keep){
+    const n=8000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+    w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+    new Uint8Array(b,44).fill(128);
+    keep=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));keep.loop=true;
+  }
+  keep.play().catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&keep)keep.pause()});
+function audio(){loud();try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(!master){master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch(e){}}
 function tone(type,f0,f1,dur,vol,at=0){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.linearRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.02)}
 const click=p=>tone('square',500+p*900,300+p*500,.025,.12);
 const honk=()=>{audio();for(const a of[0,.2]){tone('square',415,415,.14,.16,a);tone('square',523,523,.14,.16,a)}};
