@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru" class="locked">
+<head>
+<meta charset="utf-8">
+<title>Подарок</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E6FF2A">
+<meta name="description" content="Дима и Даша, это вам">
+<meta property="og:title" content="Дима и Даша, это вам">
+<meta property="og:description" content="Открывать вдвоём">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Подарок">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/dela-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dela-lat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Dela;src:url(fonts/dela-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Dela;src:url(fonts/dela-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;font-weight:400 700;src:url(fonts/golos-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;font-weight:400 700;src:url(fonts/golos-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{--acid:#E6FF2A;--paint:#08090B;--red:#C4122F;--white:#fff;--page:var(--paint);--ink:var(--white);
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+html.lights{--page:var(--acid);--ink:var(--paint)}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:var(--page);-webkit-text-size-adjust:100%}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{font:400 18px/1.45 Golos,system-ui,sans-serif;color:var(--ink);background:var(--page);transition:background .35s,color .35s;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+h1,h2,.display{font-family:Dela,Golos,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+svg{display:block;overflow:visible}
+
+/* Заставка */
+#intro{position:fixed;inset:0;z-index:10;background:var(--acid);color:var(--paint);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#intro .to{position:absolute;left:24px;right:24px;top:calc(var(--top) + 28px);font-size:20px;font-weight:600}
+.word{position:absolute;left:0;right:0;top:19%;text-align:center;font-family:Dela,sans-serif;font-size:min(17.4vw,140px);line-height:1}
+.word .not{display:block;height:1.02em;overflow:hidden;color:var(--red)}
+.word .not span{display:block;transform:translateY(105%)}
+.word .normal{display:block}
+.road{position:absolute;left:0;right:0;bottom:0;height:25.5%;background:#1b1d21}
+.road:before{content:"";position:absolute;left:0;right:0;top:46%;height:7px;background:repeating-linear-gradient(90deg,#fff 0 44px,transparent 44px 84px)}
+#hint{position:absolute;left:24px;right:24px;bottom:calc(var(--bottom) + 26px);text-align:center;color:#fff;font-weight:600;font-size:18px;min-height:2.9em;display:grid;place-items:center}
+#toy{position:absolute;left:50%;bottom:23.5%;width:min(84vw,460px);margin-left:calc(min(84vw,460px)/-2);cursor:grab;touch-action:none;will-change:transform}
+#toy:active{cursor:grabbing}
+#runner{position:fixed;z-index:20;left:0;bottom:9%;width:max(150vw,620px);display:none;pointer-events:none;will-change:transform}
+#tape{position:fixed;z-index:15;top:-5%;left:0;height:110%;width:46px;background:var(--red);display:none;pointer-events:none;transform-origin:50% 50%}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.puff{position:absolute;border-radius:50%;background:#fff;pointer-events:none}
+
+/* Машинка */
+.wheel{transform-box:fill-box;transform-origin:center}
+.key{transform-box:fill-box;transform-origin:center}
+.beam{opacity:0;transition:opacity .2s}
+.lights .beam{opacity:.85}
+.lights .lamp{fill:#fff7c2}
+
+/* Сертификат: капот с гоночными полосами */
+#cert{position:relative;max-width:520px;margin:0 auto;padding:calc(var(--top) + 36px) 24px 0}
+.stripes{position:absolute;z-index:0;top:0;bottom:0;right:12px;width:42px;background:linear-gradient(90deg,var(--red) 0 16px,transparent 16px 26px,var(--red) 26px 42px)}
+#cert>*:not(.stripes){position:relative;z-index:1}
+.notch{position:fixed;z-index:5;top:0;left:0;right:0;height:var(--top);background:var(--paint)}
+h1{font-size:clamp(25px,8.5vw,44px);margin-right:36px}
+h2{font-size:clamp(27px,8vw,38px);margin-bottom:12px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;object-fit:cover;border:6px solid var(--white)}
+.hero{margin:30px 0 0 -8px;transform:rotate(-2deg)}
+.number{position:absolute;right:-14px;bottom:-46px;width:118px;height:118px;border-radius:50%;background:var(--white);color:var(--paint);border:6px solid var(--paint);display:grid;place-items:center;font:400 62px/1 Dela,sans-serif;transform:rotate(8deg)}
+.who{margin:28px 112px 0 0;font-size:20px;font-weight:600}
+.part{margin-top:76px}
+.part figure{margin:0 0 24px}
+.part img{aspect-ratio:4/3}
+.trip figure{margin-right:20px;transform:rotate(1.2deg)}
+.food figure{margin-left:20px;margin-right:-8px;transform:rotate(-1.4deg)}
+.text{margin-right:44px}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.links a{color:inherit;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;padding:8px 0}
+.from img{aspect-ratio:1/1;object-position:0 55%}
+.rules{margin-top:22px}
+.install{margin-top:64px;background:var(--white);color:var(--paint);padding:22px}
+.install b{display:block;font-size:20px;margin-bottom:6px}
+.install svg{display:inline;width:19px;height:19px;vertical-align:-3px}
+.standalone .install{display:none}
+#garage{position:relative;z-index:1;margin-top:72px;background:var(--acid);color:var(--paint);padding:44px 0 calc(var(--bottom) + 128px);overflow:hidden;text-align:center}
+#garage p{padding:0 24px;font-weight:600}
+#parked{width:min(80vw,430px);margin:26px auto 0;position:relative}
+#parked button{position:absolute;inset:0;width:100%;height:100%}
+#parked #lamp{left:80%;right:-4%;width:24%;top:38%;height:34%;bottom:auto}
+#garage .ground{height:7px;background:var(--paint);margin:0 0 26px}
+#again{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px}
+#go{position:fixed;z-index:6;left:50%;bottom:calc(var(--bottom) + 16px);width:min(calc(100% - 32px),488px);transform:translateX(-50%);display:block;text-align:center;text-decoration:none;font:400 19px/1.1 Dela,sans-serif;padding:22px 16px;background:var(--acid);color:var(--paint);border:4px solid var(--paint)}
+.lights #go{background:var(--paint);color:var(--acid)}
+.near #go{background:var(--paint);color:var(--acid)}
+@media (max-height:620px){.word{top:15%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="cert" inert>
+  <div class="stripes" aria-hidden="true"></div>
+  <h1>Сертификат на ненормальный день</h1>
+  <figure class="hero">
+    <img src="img/para.jpg" width="1000" height="1102" alt="Дима и Даша в лодке, сзади Вован машет руками">
+    <div class="number" aria-label="Для двоих">2</div>
+  </figure>
+  <p class="who">Дима и Даша, это вам на двоих</p>
+
+  <section class="part trip">
+    <figure><img src="img/georgiy.jpg" width="1000" height="1000" alt="Георгий Макеев у Патриарших прудов"></figure>
+    <div class="text">
+      <h2>Сначала экскурсия</h2>
+      <p>Групповая прогулка по Москве с Георгием Макеевым. Откройте его расписание, выберите любую и идите вдвоём. Билеты с нас.</p>
+      <div class="links">
+        <a href="https://t.me/MakeevGuide" target="_blank" rel="noopener">Телеграм Георгия</a>
+        <a href="https://www.instagram.com/gvmakey" target="_blank" rel="noopener">Инстаграм</a>
+        <a href="https://makeev.guide/" target="_blank" rel="noopener">Сайт</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="part food">
+    <figure><img src="img/uzhin.jpg" width="1000" height="756" alt="Дима и Даша за столом, полным еды"></figure>
+    <div class="text">
+      <h2>Потом ужин</h2>
+      <p>После экскурсии кормим вас мы. Нагуливайте аппетит.</p>
+    </div>
+  </section>
+
+  <section class="part from">
+    <figure><img src="img/vmeste.jpg" width="1400" height="1866" alt="Вчетвером на прогулке"></figure>
+    <div class="text">
+      <h2>Дарят Вован и&nbsp;Маша</h2>
+      <p class="rules">Действует, пока Вован не передумает. Вован не передумает.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <b>Поставьте подарок на экран айфона</b>
+    Откройте эту страницу в Safari, нажмите «Поделиться»
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg>
+    и выберите «На экран “Домой”».
+  </section>
+</main>
+
+<section id="garage">
+  <p>Фары и гудок работают</p>
+  <div id="parked"><div class="car"></div>
+    <button id="honk" aria-label="Посигналить"></button>
+    <button id="lamp" aria-label="Включить или выключить фары"></button>
+  </div>
+  <div class="ground"></div>
+  <button id="again">Прокатиться ещё раз</button>
+</section>
+
+<a id="go" href="https://t.me/hozyaintelegi?text=%D0%92%D0%BE%D0%B2%D0%B0%D0%BD%2C%20%D0%BC%D1%8B%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BD%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8E!%20%D0%90%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D0%B5%D0%BC%20%D1%8D%D1%82%D1%83%20%D0%BE%D0%BF%D1%86%D0%B8%D1%8E">Активировать опцию</a>
+<div class="notch" aria-hidden="true"></div>
+
+<div id="intro">
+  <p class="to">Дима и Даша, это вам</p>
+  <div class="word" aria-hidden="true"><span class="not"><span>NOT</span></span><span class="normal">NORMAL</span></div>
+  <div class="road"></div>
+  <div id="toy" class="car" role="button" tabindex="0" aria-label="Запустить машинку и открыть подарок"></div>
+  <p id="hint" aria-live="polite">Оттяните машинку назад и отпустите</p>
+</div>
+<div id="tape"></div>
+<div id="runner" class="car"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<template id="carT">
+<svg viewBox="90 -130 1170 655" aria-hidden="true">
+  <defs>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9cdd6"/><stop offset="1" stop-color="#5d7480"/></linearGradient>
+    <linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path class="beam" d="M1180 262 L1900 120 L1900 560 L1180 312Z" fill="url(#bm)"/>
+  <!-- заводной ключ -->
+  <path d="M60 330H125" stroke="#8d949c" stroke-width="16"/>
+  <g class="key"><path d="M58 330C20 262-28 300 8 330C-28 360 20 398 58 330Z" fill="none" stroke="#8d949c" stroke-width="18" stroke-linejoin="round"/></g>
+  <!-- подарок -->
+  <g class="gift">
+    <rect x="395" y="-62" width="190" height="126" fill="#C4122F"/>
+    <rect x="378" y="-88" width="224" height="40" fill="#C4122F" stroke="#08090B" stroke-width="5"/>
+    <rect x="472" y="-88" width="36" height="152" fill="#fff"/>
+    <path d="M490-90C440-150 398-122 424-96C440-84 470-88 490-90C540-150 582-122 556-96C540-84 510-88 490-90Z" fill="#fff" stroke="#08090B" stroke-width="5"/>
+  </g>
+  <!-- кузов -->
+  <path d="M112 424 L111 345 Q113 325 132 312 L133 222 Q138 204 168 188 L236 112 L760 100 L842 168 Q880 196 930 196 Q1060 196 1140 222 Q1196 244 1212 290 L1230 330 L1238 436 Q1190 460 1136 458 L150 442 Q118 440 112 424Z" fill="#0d0f13"/>
+  <path d="M170 300 Q480 262 870 276 Q1010 280 1110 300" fill="none" stroke="#343a44" stroke-width="7" stroke-linecap="round"/>
+  <path d="M880 208 Q1050 206 1130 232" fill="none" stroke="#59616d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M390 442 H920" stroke="#30353d" stroke-width="10"/>
+  <!-- стёкла -->
+  <path d="M250 118 H490 L496 212 H206Z" fill="#1d242b"/>
+  <path d="M322 130 H464 L468 206 H290Z" fill="url(#gl)"/>
+  <path d="M518 122 H716 L800 212 H520Z" fill="url(#gl)"/>
+  <path d="M752 102 L786 100 L846 172 L832 208Z" fill="#a9c0cb"/>
+  <!-- Даша сзади -->
+  <g>
+    <path d="M346 208 Q336 128 384 126 Q432 126 426 208Z" fill="#3a221c"/>
+    <ellipse cx="392" cy="162" rx="24" ry="29" fill="#f0c3a4"/>
+    <path d="M364 158 Q366 128 394 130 Q418 132 418 152 Q396 144 364 158Z" fill="#3a221c"/>
+    <circle cx="386" cy="162" r="10" fill="#101215"/><circle cx="409" cy="162" r="10" fill="#101215"/>
+    <path d="M390 181 Q400 188 409 180" stroke="#a3283a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Дима за рулём -->
+  <g>
+    <path d="M584 212 Q590 192 630 192 Q672 192 680 212Z" fill="#8d1128"/>
+    <circle cx="604" cy="160" r="19" fill="#b5532a"/>
+    <ellipse cx="634" cy="164" rx="28" ry="31" fill="#f3c6a8"/>
+    <path d="M606 168 Q612 204 640 206 Q668 202 664 172 Q650 184 634 176 Q620 172 606 168Z" fill="#b5532a"/>
+    <path d="M632 185 Q644 192 654 184" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="630" cy="159" r="11" fill="#6b1023"/><circle cx="655" cy="159" r="10" fill="#6b1023"/>
+    <path d="M576 146 Q632 128 694 142 Q690 150 676 148 Q630 140 590 154Z" fill="#dcbf7c"/>
+    <path d="M600 142 Q604 118 632 118 Q660 118 664 138Z" fill="#ecd49a"/>
+  </g>
+  <path d="M700 208 L724 160" stroke="#0d0f13" stroke-width="9" stroke-linecap="round"/>
+  <path d="M200 212 H838" stroke="#cfd5da" stroke-width="5"/>
+  <path d="M508 116 L516 212 L494 300 Q500 380 520 432" fill="none" stroke="#2b3038" stroke-width="5"/>
+  <!-- крыша -->
+  <path d="M203 78 Q240 70 285 74 Q420 64 640 66 Q750 70 782 100 L720 114 H268 L240 106Z" fill="#C4122F"/>
+  <path d="M345 74 Q520 62 712 74" stroke="#ef6076" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M312 72 L306 46" stroke="#0d0f13" stroke-width="7" stroke-linecap="round"/>
+  <!-- детали -->
+  <path d="M148 232 Q176 224 188 230 Q186 290 160 316 Q140 312 138 296Z" fill="#e3213f" stroke="#cfd5da" stroke-width="5"/>
+  <circle cx="326" cy="270" r="17" fill="#d6dbe0"/><circle cx="326" cy="270" r="9" fill="#8d949c"/>
+  <rect x="506" y="264" width="76" height="11" rx="5" fill="#d6dbe0"/>
+  <path d="M746 222 Q746 198 776 198 Q806 202 806 224 Q800 242 770 244 Q748 242 746 222Z" fill="#C4122F"/>
+  <circle cx="690" cy="342" r="66" fill="#fff"/><text x="690" y="374" text-anchor="middle" font-family="Dela" font-size="88" fill="#08090B">2</text>
+  <g class="lampbox"><ellipse cx="1146" cy="282" rx="38" ry="36" fill="#d6dbe0" transform="rotate(28 1146 282)"/><ellipse class="lamp" cx="1148" cy="282" rx="28" ry="26" fill="#8ea0aa" transform="rotate(28 1148 282)"/></g>
+  <path d="M1204 330 H1230" stroke="#C4122F" stroke-width="9"/>
+  <!-- колёса -->
+  <path d="M170 440 A108 108 0 0 1 384 440Z M930 440 A108 108 0 0 1 1144 440Z" fill="#23262c"/>
+  <g class="wheel"><use href="#wh" x="276" y="436"/></g>
+  <g class="wheel"><use href="#wh" x="1036" y="436"/></g>
+</svg>
+</template>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="wh">
+  <circle r="86" fill="#15171b"/><circle r="72" fill="#08090B" stroke="#d6dbe0" stroke-width="7"/>
+  <g fill="none" stroke="#d6dbe0" stroke-width="7"><ellipse id="sp" cy="-42" rx="12" ry="25"/><use href="#sp" transform="rotate(72)"/><use href="#sp" transform="rotate(144)"/><use href="#sp" transform="rotate(216)"/><use href="#sp" transform="rotate(288)"/></g>
+  <circle r="11" fill="#C4122F"/>
+</g></defs></svg>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), root=document.documentElement;
+document.querySelectorAll('.car').forEach(c=>c.appendChild($('#carT').content.cloneNode(true)));
+const intro=$('#intro'),toy=$('#toy'),runner=$('#runner'),tape=$('#tape'),hint=$('#hint'),notW=$('.not span'),word=$('.word'),cert=$('#cert');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const standalone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+if(standalone)root.classList.add('standalone');
+if(!/iPhone|iPad/.test(navigator.userAgent))$('#install').hidden=true;
+$('#parked .gift').remove();
+const theme=c=>$('meta[name=theme-color]').content=c;
+const store={get(){try{return localStorage.opened}catch(e){}},set(){try{localStorage.opened='1'}catch(e){}}};
+
+/* Звук: всё синтезируется, файлов нет */
+let ac,master;
+function audio(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(!master){master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch(e){}}
+function tone(type,f0,f1,dur,vol,at=0){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.linearRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.02)}
+const click=p=>tone('square',500+p*900,300+p*500,.025,.12);
+const honk=()=>{audio();for(const a of[0,.2]){tone('square',415,415,.14,.16,a);tone('square',523,523,.14,.16,a)}};
+const engine=()=>{tone('sawtooth',70,420,.5,.3);tone('sawtooth',90,560,1.3,.3,.95);tone('square',45,260,1.3,.2,.95)};
+const tada=()=>[523,659,784,1047].forEach((f,i)=>tone('triangle',f,f,i==3?.5:.12,.3,2.1+i*.1));
+
+/* Натяжение */
+let pull=0,start=null,busy=false,lastClick=0,tries=0;
+const wheels=toy.querySelectorAll('.wheel'),key=toy.querySelector('.key');
+const maxPull=()=>Math.min(innerWidth*.42,260);
+function draw(){
+  const p=pull/maxPull(),sh=p>.45?(Math.random()-.5)*7*p:0;
+  toy.style.transform=`translate(${-pull}px,${sh}px) rotate(${p*-2}deg)`;
+  wheels.forEach(w=>w.style.transform=`rotate(${-pull*2.4}deg)`);
+  key.style.transform=`scaleY(${Math.cos(pull/14)})`;
+  notW.style.transform=`translateY(${105*(1-Math.min(1,p*1.12))}%)`;
+}
+let raf;
+function tick(){if(start===null)return;draw();raf=requestAnimationFrame(tick)}
+const calm=()=>toy.getAnimations().forEach(a=>a.cancel());
+toy.addEventListener('pointerdown',e=>{if(busy)return;calm();audio();start=e.clientX+pull;toy.setPointerCapture(e.pointerId);tick()});
+toy.addEventListener('pointermove',e=>{
+  if(start===null)return;
+  const d=Math.max(0,start-e.clientX);pull=Math.min(maxPull(),d);
+  if(Math.abs(pull-lastClick)>11){lastClick=pull;click(pull/maxPull())}
+  if(pull/maxPull()>.8)say('Отпускайте!');
+});
+const say=t=>{if(hint.textContent!==t)hint.textContent=t};
+const weak=['Слишком нормально. Тяните сильнее','Дима, ты так же со светофора трогаешься? Сильнее!','Назад, до упора, и отпустить'];
+function release(){
+  if(start===null)return;start=null;cancelAnimationFrame(raf);audio();
+  if(pull/maxPull()>.8){launch();return}
+  say(weak[Math.min(tries++,2)]);
+  const from=pull,t0=performance.now();busy=true;
+  (function back(t){const k=Math.min(1,Math.max(0,(t-t0)/380));pull=from*(1-k)*Math.cos(k*7);draw();if(k<1)requestAnimationFrame(back);else{pull=0;draw();busy=false}})(t0);
+}
+toy.addEventListener('pointerup',release);
+toy.addEventListener('pointercancel',release);
+toy.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!busy){e.preventDefault();audio();launch()}});
+
+function puff(){
+  const r=toy.getBoundingClientRect(),d=document.createElement('i');d.className='puff';
+  const s=24+Math.random()*46;
+  d.style.cssText=`width:${s}px;height:${s}px;left:${r.left+r.width*.15}px;top:${r.bottom-s*.8}px`;
+  intro.appendChild(d);
+  d.animate([{transform:'scale(.4)',opacity:.95},{transform:`translate(${-40-Math.random()*90}px,${-30-Math.random()*70}px) scale(2.1)`,opacity:0}],{duration:800+Math.random()*400,easing:'ease-out'}).onfinish=()=>d.remove();
+}
+
+/* Запуск: рывок, пауза, большой проезд, который стягивает заставку */
+function launch(){
+  busy=true;calm();say('');notW.style.transform='none';
+  if(reduce){finish();return}
+  engine();tada();
+  const W=innerWidth,H=innerHeight,p0=pull,t0=performance.now();let puffs=0,burst=false;
+  runner.style.display=tape.style.display='block';
+  const rw=runner.offsetWidth,rWheels=runner.querySelectorAll('.wheel'),gift=runner.querySelector('.gift');
+  runner.style.transform=`translateX(${-rw*1.2}px)`;tape.style.transform='translateX(-300px)';
+  (function f(t){
+    const ms=Math.max(0,t-t0);
+    if(ms<520){
+      const k=ms/520,x=-p0+(W*1.35+p0)*k*k;
+      toy.style.transform=`translate(${x}px,0) rotate(${-9*Math.sin(k*3.14)}deg)`;
+      wheels.forEach(w=>w.style.transform=`rotate(${x*4}deg)`);
+      if(ms>puffs*32){puffs++;puff()}
+      word.style.transform=`translate(${(Math.random()-.5)*12}px,${(Math.random()-.5)*12}px)`;
+    }else{word.style.transform='none';toy.style.visibility='hidden'}
+    if(ms>950){
+      const k=Math.min(1,(ms-950)/1250),x=-rw*1.15+(W+rw*1.45)*k;
+      runner.style.transform=`translate(${x}px,${Math.sin(ms/28)*4}px) rotate(${-2.5*Math.sin(k*3.14)}deg)`;
+      rWheels.forEach(w=>w.style.transform=`rotate(${x*1.1}deg)`);
+      const edge=x+rw*.1,sl=H*.14;
+      intro.style.clipPath=`polygon(${edge+sl}px 0,${W+400}px 0,${W+400}px 100%,${edge-sl}px 100%)`;
+      tape.style.transform=`translateX(${edge-23}px) skewX(${-Math.atan(2*sl/H)*180/Math.PI}deg)`;
+      if(!burst&&x+rw*.35>W*.5){burst=true;gift.style.visibility='hidden';confetti(W*.5,H*.55)}
+      if(k===1){finish();return}
+    }
+    requestAnimationFrame(f);
+  })(t0);
+}
+function finish(){
+  store.set();intro.style.display=runner.style.display=tape.style.display='none';
+  root.classList.remove('locked');cert.inert=false;theme('#08090B');scrollTo(0,0);busy=false;
+}
+$('#again').onclick=()=>{
+  root.classList.remove('lights');root.classList.add('locked');scrollTo(0,0);cert.inert=true;theme('#E6FF2A');
+  intro.style.display='block';intro.style.clipPath='none';runner.querySelector('.gift').style.visibility='';
+  toy.style.visibility='';pull=0;tries=0;busy=false;say('Оттяните машинку назад и отпустите');draw();toy.focus({preventScroll:true});
+};
+
+/* Конфетти */
+const cv=$('#fx'),cx=cv.getContext('2d');
+function confetti(x,y){
+  const r=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*r;cv.height=H*r;cx.scale(r,r);
+  const col=['#E6FF2A','#C4122F','#fff','#E6FF2A'];
+  const a=Array.from({length:150},(_,i)=>{const an=Math.random()*6.28,v=4+Math.random()*15;return{x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v-9,s:6+Math.random()*10,r:Math.random()*6,w:(Math.random()-.5)*.4,c:col[i%4]}});
+  let last=performance.now(),n=0;
+  (function f(t){
+    const d=Math.min(2.5,Math.max(0,(t-last)/16.7));last=t;n+=d;cx.clearRect(0,0,W,H);
+    for(const p of a){p.vy+=.42*d;p.vx*=Math.pow(.985,d);p.x+=p.vx*d;p.y+=p.vy*d;p.r+=p.w*d;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.r*2));cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()}
+    if(n<200&&a.some(p=>p.y<H+20))requestAnimationFrame(f);else cx.clearRect(0,0,W,H);
+  })(last);
+}
+
+/* Фары и гудок */
+$('#honk').onclick=()=>{honk();if(!reduce)$('#parked .car').animate([{transform:'none'},{transform:'translateY(-9px) rotate(-1deg)'},{transform:'none'},{transform:'translateY(-6px) rotate(1deg)'},{transform:'none'}],{duration:380})};
+$('#lamp').onclick=()=>{audio();click(1);theme(root.classList.toggle('lights')?'#E6FF2A':'#08090B')};
+
+/* Кнопка меняет цвет, когда под ней кислотный гараж */
+new IntersectionObserver(e=>document.body.classList.toggle('near',e[0].isIntersecting),{rootMargin:'0px 0px -60px 0px'}).observe($('#garage'));
+
+/* Telegram: сначала само приложение, если не открылось, то веб-ссылка */
+$('#go').addEventListener('click',e=>{
+  if(!/iPhone|iPad|Android/.test(navigator.userAgent))return;
+  e.preventDefault();const web=e.currentTarget.href;
+  const id=setTimeout(()=>{if(!document.hidden)location.href=web},1800);
+  const stop=()=>clearTimeout(id);
+  document.addEventListener('visibilitychange',stop,{once:true});addEventListener('pagehide',stop,{once:true});addEventListener('blur',stop,{once:true});
+  location.href='tg://resolve?domain=hozyaintelegi&text='+web.split('text=')[1];
+});
+
+/* Уже открывали: сразу сертификат */
+if(store.get())finish();else if(!reduce)setTimeout(()=>{if(!busy&&start===null)toy.animate([{transform:'none'},{transform:'translateX(-34px)'},{transform:'none'}],{duration:900,easing:'ease-in-out',iterations:2})},900);
+})();
+</script>
+</body>
+</html>
